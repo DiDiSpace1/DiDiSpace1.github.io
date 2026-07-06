@@ -11,39 +11,6 @@ const navItems = [
   { label: '联系方式', href: '#contact' }
 ];
 
-const featuredWorks = [
-  {
-    title: 'Editorial Portrait',
-    type: '高端人像',
-    src: '/assets/about-real.png',
-    className: 'work-large'
-  },
-  {
-    title: 'Character Study',
-    type: '创意肖像',
-    src: '/assets/about-cartoon.png',
-    className: 'work-float'
-  },
-  {
-    title: 'Soft Light Portrait',
-    type: '自然光人像',
-    src: '/assets/about-real.png',
-    className: 'work-wide'
-  }
-];
-
-function WorkMedia({ item }) {
-  if (item.src.endsWith('.mp4')) {
-    return (
-      <video autoPlay muted loop playsInline poster="/assets/about-real.png">
-        <source src={item.src} type="video/mp4" />
-      </video>
-    );
-  }
-
-  return <img src={item.src} alt={item.title} />;
-}
-
 function RevealPortrait() {
   const frameRef = useRef(null);
   const normalRef = useRef(null);
@@ -97,6 +64,89 @@ function RevealPortrait() {
         <strong>真实照片 / 卡通风格</strong>
       </figcaption>
     </figure>
+  );
+}
+
+function PortfolioSection() {
+  return (
+    <section className="portfolio section" id="works">
+      <div className="section-inner portfolio-stories">
+        <div className="portfolio-intro">
+          <p className="eyebrow">Selected Stories</p>
+          <SplitText
+            tag="h2"
+            text="作品集"
+            className="about-title"
+            delay={90}
+            duration={0.8}
+            ease="power3.out"
+            splitType="chars"
+            from={{ opacity: 0, y: 34, rotateX: -36 }}
+            to={{ opacity: 1, y: 0, rotateX: 0 }}
+            threshold={0.2}
+            rootMargin="-80px"
+            textAlign="left"
+          />
+          <p>两组代表性人像企划：一组柔和典雅，一组青春张扬。图片均保留原色，突出真实光线与人物情绪。</p>
+        </div>
+
+        <article className="series series-hanbok" aria-label="韩服拍摄系列">
+          <div className="series-brand">
+            <span>DiDi Space</span>
+            <span>Hanbok Story</span>
+          </div>
+          <div className="series-copy">
+            <p className="eyebrow">Series 01</p>
+            <h3>Hanbok Reverie</h3>
+            <p>
+              韩服拍摄系列以温柔色彩、传统衣袂与现代人像构图为线索，保留服饰纹理与人物神态之间的细腻呼吸。
+            </p>
+            <a href="#works" className="discover-badge" aria-label="查看韩服拍摄系列">Discover</a>
+          </div>
+          <figure className="hanbok-img hanbok-img-a">
+            <img src="/assets/articles/style1/1.jpg" alt="韩服拍摄系列作品 1" />
+          </figure>
+          <figure className="hanbok-img hanbok-img-b">
+            <img src="/assets/articles/style1/2.jpg" alt="韩服拍摄系列作品 2" />
+          </figure>
+          <figure className="hanbok-img hanbok-img-c">
+            <img src="/assets/articles/style1/3.jpg" alt="韩服拍摄系列作品 3" />
+          </figure>
+          <div className="series-social">
+            <span>Portrait</span>
+            <span>Editorial</span>
+          </div>
+        </article>
+
+        <article className="series series-graduation" aria-label="毕业照系列">
+          <div className="graduation-nav">
+            <span>Youth Portrait</span>
+            <span>Graduation Season</span>
+          </div>
+          <figure className="graduation-img graduation-img-a">
+            <img src="/assets/articles/style2/1.jpg" alt="毕业照系列作品 1" />
+          </figure>
+          <div className="graduation-copy">
+            <a href="#works" className="discover-badge" aria-label="查看毕业照系列">Discover</a>
+            <h3>Graduation Glow</h3>
+            <p>
+              毕业照系列主打青春张扬：明亮、自由、带一点不服输的锋芒。镜头记录告别校园之前最鲜活的自己。
+            </p>
+            <div className="series-pager">
+              <span>Next</span>
+              <span>Previous</span>
+            </div>
+          </div>
+          <figure className="graduation-img graduation-img-b">
+            <img src="/assets/articles/style2/2.jpg" alt="毕业照系列作品 2" />
+          </figure>
+          <div className="vertical-links">
+            <span>Balance</span>
+            <span>Instagram</span>
+          </div>
+        </article>
+      </div>
+    </section>
   );
 }
 
@@ -162,37 +212,7 @@ function App() {
           </div>
         </section>
 
-        <section className="portfolio section" id="works">
-          <div className="section-inner portfolio-layout">
-            <div className="portfolio-copy">
-              <p className="eyebrow">Selected Works</p>
-              <h2>作品集</h2>
-              <p>
-                首页只展示三组代表作品，用动态错落的方式呈现人物气质、色彩与影像变化。完整作品集页面将作为下一步扩展。
-              </p>
-              <div className="filters" aria-label="作品分类">
-                <span>全部</span>
-                <span>商业肖像</span>
-                <span>情绪写真</span>
-                <span>创意影像</span>
-              </div>
-              <a className="more-button" href="#works" aria-disabled="true">查看更多作品</a>
-            </div>
-
-            <div className="dynamic-works" aria-label="精选作品动态布局">
-              {featuredWorks.map((item, index) => (
-                <article className={`dynamic-card ${item.className}`} key={item.title}>
-                  <WorkMedia item={item} />
-                  <div className="work-caption">
-                    <span>0{index + 1}</span>
-                    <strong>{item.title}</strong>
-                    <em>{item.type}</em>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <PortfolioSection />
 
         <section className="style section" id="style">
           <div className="section-inner style-layout">
